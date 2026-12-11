@@ -26,6 +26,10 @@
     (function (d) {
       d.classList.replace('no-js', 'js');
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('anim');
+      /* Rete di sicurezza: se gli script non partono entro 6 secondi, mostra tutto senza animazioni */
+      setTimeout(function () {
+        if (!window.__siteReady) { d.classList.remove('anim'); d.classList.add('no-loader'); }
+      }, 6000);
     })(document.documentElement);
   </script>
 </head>
@@ -83,8 +87,9 @@
       </div>
 
       <a href="#valori" class="hero__scroll" aria-label="Scorri verso il basso">
-        <span>Scorri</span>
         <span class="hero__scroll-line" aria-hidden="true"></span>
+        <span>Scorri giù</span>
+        <svg class="hero__scroll-arrow" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M1 9l5 5 5-5"/></svg>
       </a>
     </section>
 
@@ -131,7 +136,7 @@
         <!-- IMMAGINE PRINCIPALE: sostituisci src con l'immagine reale del progetto -->
         <figure class="work__hero reveal-img" data-cursor="Guarda">
           <button class="work__zoom" type="button" aria-label="Ingrandisci: logo Nicole Bertolini su pennello e seta">
-            <img src="assets/img/works/nicole-hero.webp" alt="Logo Nicole Bertolini in versione chiara su pennello da trucco e in versione scura su seta rosa cipria" width="2000" height="1124" loading="lazy" decoding="async">
+            <img src="assets/img/works/nicole-hero.webp" srcset="assets/img/works/nicole-hero-1000.webp 1000w, assets/img/works/nicole-hero.webp 2000w" sizes="(max-width: 720px) 100vw, 95vw" alt="Logo Nicole Bertolini in versione chiara su pennello da trucco e in versione scura su seta rosa cipria" width="2000" height="1124" loading="lazy" decoding="async">
           </button>
         </figure>
 
@@ -148,12 +153,12 @@
         <div class="work__gallery">
           <figure class="work__shot work__shot--wide" data-speed="-0.08" data-cursor="Guarda">
             <button class="work__zoom" type="button" aria-label="Ingrandisci: applicazioni dell'immagine coordinata">
-              <img src="assets/img/works/nicole-stationery.webp" alt="Applicazioni dell'immagine coordinata Nicole Bertolini: accappatoio, biglietti da visita, timbro" width="2000" height="753" loading="lazy" decoding="async">
+              <img src="assets/img/works/nicole-stationery.webp" srcset="assets/img/works/nicole-stationery-1000.webp 1000w, assets/img/works/nicole-stationery.webp 2000w" sizes="(max-width: 720px) 90vw, 55vw" alt="Applicazioni dell'immagine coordinata Nicole Bertolini: accappatoio, biglietti da visita, timbro" width="2000" height="753" loading="lazy" decoding="async">
             </button>
           </figure>
           <figure class="work__shot work__shot--tall" data-speed="0.1" data-cursor="Guarda">
             <button class="work__zoom" type="button" aria-label="Ingrandisci: palette e logo">
-              <img src="assets/img/works/nicole-palette.webp" alt="Moodboard di colori cipria con il logo Nicole Bertolini e la palette" width="1467" height="1650" loading="lazy" decoding="async">
+              <img src="assets/img/works/nicole-palette.webp" srcset="assets/img/works/nicole-palette-1000.webp 1000w, assets/img/works/nicole-palette.webp 1467w" sizes="(max-width: 720px) 90vw, 55vw" alt="Moodboard di colori cipria con il logo Nicole Bertolini e la palette" width="1467" height="1650" loading="lazy" decoding="async">
             </button>
           </figure>
         </div>
@@ -175,7 +180,7 @@
 
         <figure class="work__hero reveal-img" data-cursor="Guarda">
           <button class="work__zoom" type="button" aria-label="Ingrandisci: logo Clean Sea Project">
-            <img src="assets/img/works/cleansea-hero.webp" alt="Logo Clean Sea Project, una tartaruga marina, in bianco sulle onde e in blu sulla sabbia" width="2000" height="1124" loading="lazy" decoding="async">
+            <img src="assets/img/works/cleansea-hero.webp" srcset="assets/img/works/cleansea-hero-1000.webp 1000w, assets/img/works/cleansea-hero.webp 2000w" sizes="(max-width: 720px) 100vw, 95vw" alt="Logo Clean Sea Project, una tartaruga marina, in bianco sulle onde e in blu sulla sabbia" width="2000" height="1124" loading="lazy" decoding="async">
           </button>
         </figure>
 
@@ -192,12 +197,12 @@
         <div class="work__gallery">
           <figure class="work__shot work__shot--wide" data-speed="-0.06" data-cursor="Guarda">
             <button class="work__zoom" type="button" aria-label="Ingrandisci: tazza e packaging">
-              <img src="assets/img/works/cleansea-mug.webp" alt="Packaging in cartone e tazza smaltata con il logo Clean Sea Project" width="2000" height="1124" loading="lazy" decoding="async">
+              <img src="assets/img/works/cleansea-mug.webp" srcset="assets/img/works/cleansea-mug-1000.webp 1000w, assets/img/works/cleansea-mug.webp 2000w" sizes="(max-width: 720px) 90vw, 55vw" alt="Packaging in cartone e tazza smaltata con il logo Clean Sea Project" width="2000" height="1124" loading="lazy" decoding="async">
             </button>
           </figure>
           <figure class="work__shot work__shot--wide" data-speed="0.08" data-cursor="Guarda">
             <button class="work__zoom" type="button" aria-label="Ingrandisci: set di applicazioni">
-              <img src="assets/img/works/cleansea-set.webp" alt="Set di applicazioni Clean Sea: bicchieri, borse di tela, brick d'acqua" width="2000" height="1124" loading="lazy" decoding="async">
+              <img src="assets/img/works/cleansea-set.webp" srcset="assets/img/works/cleansea-set-1000.webp 1000w, assets/img/works/cleansea-set.webp 2000w" sizes="(max-width: 720px) 90vw, 55vw" alt="Set di applicazioni Clean Sea: bicchieri, borse di tela, brick d'acqua" width="2000" height="1124" loading="lazy" decoding="async">
             </button>
           </figure>
         </div>
@@ -219,7 +224,7 @@
 
         <figure class="work__hero reveal-img" data-cursor="Guarda">
           <button class="work__zoom" type="button" aria-label="Ingrandisci: rivista Contemporaneity">
-            <img src="assets/img/works/rivista-hero.webp" alt="La rivista Contemporaneity aperta su lenzuola bianche accanto a una tazza di cappuccino" width="2000" height="1017" loading="lazy" decoding="async">
+            <img src="assets/img/works/rivista-hero.webp" srcset="assets/img/works/rivista-hero-1000.webp 1000w, assets/img/works/rivista-hero.webp 2000w" sizes="(max-width: 720px) 100vw, 95vw" alt="La rivista Contemporaneity aperta su lenzuola bianche accanto a una tazza di cappuccino" width="2000" height="1017" loading="lazy" decoding="async">
           </button>
         </figure>
 
@@ -232,7 +237,7 @@
         <div class="work__gallery">
           <figure class="work__shot work__shot--tall" data-speed="-0.1" data-cursor="Guarda">
             <button class="work__zoom" type="button" aria-label="Ingrandisci: pagine interne">
-              <img src="assets/img/works/rivista-pages.webp" alt="Pagine interne e dorso della rivista Contemporaneity" width="1556" height="1650" loading="lazy" decoding="async">
+              <img src="assets/img/works/rivista-pages.webp" srcset="assets/img/works/rivista-pages-1000.webp 1000w, assets/img/works/rivista-pages.webp 1556w" sizes="(max-width: 720px) 90vw, 55vw" alt="Pagine interne e dorso della rivista Contemporaneity" width="1556" height="1650" loading="lazy" decoding="async">
             </button>
           </figure>
           <figure class="work__shot work__shot--tall" data-speed="0.08" data-cursor="Guarda">
@@ -259,7 +264,7 @@
 
         <figure class="work__hero reveal-img" data-cursor="Guarda">
           <button class="work__zoom" type="button" aria-label="Ingrandisci: brand Sustainia">
-            <img src="assets/img/works/sustainia-hero.webp" alt="Logo Sustainia sustainable life su fotografie di interni scuri e chiari" width="2000" height="1124" loading="lazy" decoding="async">
+            <img src="assets/img/works/sustainia-hero.webp" srcset="assets/img/works/sustainia-hero-1000.webp 1000w, assets/img/works/sustainia-hero.webp 2000w" sizes="(max-width: 720px) 100vw, 95vw" alt="Logo Sustainia sustainable life su fotografie di interni scuri e chiari" width="2000" height="1124" loading="lazy" decoding="async">
           </button>
         </figure>
 
@@ -272,12 +277,12 @@
         <div class="work__gallery">
           <figure class="work__shot work__shot--wide" data-speed="-0.06" data-cursor="Guarda">
             <button class="work__zoom" type="button" aria-label="Ingrandisci: varianti colore del logo">
-              <img src="assets/img/works/sustainia-logos.webp" alt="Quattro varianti colore del logo Sustainia: sabbia, salvia, pietra e terra" width="2000" height="1124" loading="lazy" decoding="async">
+              <img src="assets/img/works/sustainia-logos.webp" srcset="assets/img/works/sustainia-logos-1000.webp 1000w, assets/img/works/sustainia-logos.webp 2000w" sizes="(max-width: 720px) 90vw, 55vw" alt="Quattro varianti colore del logo Sustainia: sabbia, salvia, pietra e terra" width="2000" height="1124" loading="lazy" decoding="async">
             </button>
           </figure>
           <figure class="work__shot work__shot--wide" data-speed="0.08" data-cursor="Guarda">
             <button class="work__zoom" type="button" aria-label="Ingrandisci: pagine del sito">
-              <img src="assets/img/works/sustainia-web.webp" alt="Schermate del sito Sustainia: homepage con la casa nel bosco e pagina degli interni" width="2000" height="1124" loading="lazy" decoding="async">
+              <img src="assets/img/works/sustainia-web.webp" srcset="assets/img/works/sustainia-web-1000.webp 1000w, assets/img/works/sustainia-web.webp 2000w" sizes="(max-width: 720px) 90vw, 55vw" alt="Schermate del sito Sustainia: homepage con la casa nel bosco e pagina degli interni" width="2000" height="1124" loading="lazy" decoding="async">
             </button>
           </figure>
         </div>
@@ -299,7 +304,7 @@
 
         <figure class="work__hero reveal-img" data-cursor="Guarda">
           <button class="work__zoom" type="button" aria-label="Ingrandisci: insegna e sottobicchieri Frabi">
-            <img src="assets/img/works/frabi-hero.webp" alt="Insegna, vetrina e sottobicchieri con il logo Frabi Mediterranean lifestyle" width="2000" height="1124" loading="lazy" decoding="async">
+            <img src="assets/img/works/frabi-hero.webp" srcset="assets/img/works/frabi-hero-1000.webp 1000w, assets/img/works/frabi-hero.webp 2000w" sizes="(max-width: 720px) 100vw, 95vw" alt="Insegna, vetrina e sottobicchieri con il logo Frabi Mediterranean lifestyle" width="2000" height="1124" loading="lazy" decoding="async">
           </button>
         </figure>
 
@@ -316,12 +321,12 @@
         <div class="work__gallery">
           <figure class="work__shot work__shot--wide" data-speed="-0.08" data-cursor="Guarda">
             <button class="work__zoom" type="button" aria-label="Ingrandisci: varianti colore del logo">
-              <img src="assets/img/works/frabi-palette.webp" alt="Il logo Frabi declinato su terracotta, blu, oliva e crema" width="1996" height="1650" loading="lazy" decoding="async">
+              <img src="assets/img/works/frabi-palette.webp" srcset="assets/img/works/frabi-palette-1000.webp 1000w, assets/img/works/frabi-palette.webp 1996w" sizes="(max-width: 720px) 90vw, 55vw" alt="Il logo Frabi declinato su terracotta, blu, oliva e crema" width="1996" height="1650" loading="lazy" decoding="async">
             </button>
           </figure>
           <figure class="work__shot work__shot--wide" data-speed="0.06" data-cursor="Guarda">
             <button class="work__zoom" type="button" aria-label="Ingrandisci: sito web Frabi">
-              <img src="assets/img/works/frabi-web.webp" alt="Schermate del sito Frabi con la forchetta di spaghetti e la sezione ingredienti" width="2000" height="1124" loading="lazy" decoding="async">
+              <img src="assets/img/works/frabi-web.webp" srcset="assets/img/works/frabi-web-1000.webp 1000w, assets/img/works/frabi-web.webp 2000w" sizes="(max-width: 720px) 90vw, 55vw" alt="Schermate del sito Frabi con la forchetta di spaghetti e la sezione ingredienti" width="2000" height="1124" loading="lazy" decoding="async">
             </button>
           </figure>
         </div>

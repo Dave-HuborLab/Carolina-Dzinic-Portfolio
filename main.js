@@ -31,6 +31,8 @@ if (!gsap || !ScrollTrigger) {
   throw new Error('GSAP non disponibile: animazioni disattivate.');
 }
 gsap.registerPlugin(ScrollTrigger);
+// Su telefono la barra degli indirizzi cambia l'altezza: evitiamo ricalcoli che fanno saltare le animazioni
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const animate = !reduceMotion;
 const $ = (s, c = document) => c.querySelector(s);
@@ -306,7 +308,7 @@ function scrollAnimations() {
     const img = $('img', fig);
     gsap.to(fig, {
       clipPath: 'inset(0% 0 0 0)', duration: 1.6, ease: 'expo.inOut',
-      scrollTrigger: { trigger: fig, start: 'top 80%' },
+      scrollTrigger: { trigger: fig, start: 'top 95%' },
     });
     gsap.fromTo(img, { scale: 1.15, yPercent: -4 }, {
       scale: 1, yPercent: 4, ease: 'none',
@@ -319,7 +321,7 @@ function scrollAnimations() {
     const speed = parseFloat(shot.dataset.speed || 0);
     gsap.to(shot, {
       opacity: 1, duration: 1.4, ease: 'power2.out',
-      scrollTrigger: { trigger: shot, start: 'top 90%' },
+      scrollTrigger: { trigger: shot, start: 'top 98%' },
     });
     gsap.fromTo(shot, { yPercent: speed * 100 }, {
       yPercent: -speed * 100, ease: 'none',
@@ -409,8 +411,11 @@ function cursor() {
   window.addEventListener('pointermove', (e) => {
     dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY);
   });
+  // Il cursore compare solo dopo il primo movimento del mouse (mai fermo nell'angolo)
+  let moved = false;
+  window.addEventListener('pointermove', () => { moved = true; }, { once: true });
   document.addEventListener('pointerleave', () => gsap.to(c, { opacity: 0, duration: 0.3 }));
-  document.addEventListener('pointerenter', () => gsap.to(c, { opacity: 1, duration: 0.3 }));
+  document.addEventListener('pointerenter', () => { if (moved) gsap.to(c, { opacity: 1, duration: 0.3 }); });
 
   document.addEventListener('pointerover', (e) => {
     const view = e.target.closest('[data-cursor]');
@@ -447,7 +452,7 @@ function lightbox() {
     btn.addEventListener('click', () => {
       const img = $('img', btn);
       opener = btn;
-      big.src = img.currentSrc || img.src;
+      big.src = img.src; // sempre la versione grande
       big.alt = img.alt;
       dialog.showModal();
       lenis?.stop();
@@ -480,6 +485,28 @@ function headerAutoHide() {
 
 $('.footer__year').textContent = new Date().getFullYear();
 
+/* Rete di sicurezza per le animazioni ----------------------------------------
+   Se per qualsiasi motivo (browser, scroll molto veloce, rete lenta) un elemento
+   resta nascosto quando è sullo schermo, dopo poco lo mostriamo comunque. */
+function revealSafetyNet() {
+  if (!animate || !('IntersectionObserver' in window)) return;
+  const sel = '.reveal-img, .work__shot, .work__intro > *, .work__steps > li, .values__list li, .timeline__list li, .skills__disciplines li, .about__bio';
+  const timers = new WeakMap();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      clearTimeout(timers.get(target));
+      if (!isIntersecting) return;
+      timers.set(target, setTimeout(() => {
+        const cs = getComputedStyle(target);
+        const hidden = parseFloat(cs.opacity) < 0.05 || (cs.clipPath && cs.clipPath.startsWith('inset(100%'));
+        if (hidden) gsap.to(target, { opacity: 1, y: 0, clipPath: 'inset(0% 0 0 0)', duration: 0.8, ease: 'power2.out' });
+        io.unobserve(target);
+      }, 1800));
+    });
+  });
+  $$(sel).forEach((el) => io.observe(el));
+}
+
 /* AVVIO ------------------------------------------------------------------- */
 heroCanvas();
 sectionWatchers();
@@ -488,6 +515,8 @@ magnetic();
 lightbox();
 headerAutoHide();
 if (animate) scrollAnimations();
+revealSafetyNet();
+window.__siteReady = true;
 
 // Aspetta i font prima del loader, così le misure del testo sono corrette
 (document.fonts?.ready ?? Promise.resolve()).then(() => {
