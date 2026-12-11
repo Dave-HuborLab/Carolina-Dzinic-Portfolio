@@ -248,7 +248,7 @@ em { font-style: italic; }
 .hero__title {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(4.2rem, 17vw, 17rem);
+  font-size: clamp(4rem, min(17vw, 27svh), 17rem);
   line-height: .86;
   letter-spacing: -.035em;
 }
@@ -259,10 +259,11 @@ em { font-style: italic; }
   font-size: clamp(2.2rem, 6vw, 5.5rem);
   color: var(--accent);
   line-height: 1;
-  position: absolute;
-  right: 2vw; top: 60%;
+  position: relative;
+  text-align: right;
+  margin-top: -.35em;
   padding: 0 .3em .1em;
-  transform: rotate(-6deg);
+  transform: rotate(-5deg);
 }
 .hero__tagline {
   max-width: 26ch;
@@ -289,7 +290,9 @@ em { font-style: italic; }
   100% { transform: translateX(100%); }
 }
 @media (max-width: 720px) {
-  .hero__script { position: static; transform: rotate(-4deg); margin-top: .75rem; text-align: right; padding-right: .6em; }
+  .hero__script { transform: rotate(-4deg); margin-top: .5rem; padding-right: .6em; }
+  .hero__tagline { margin-left: 0; max-width: 22ch; }
+  .hero__eyebrow { margin-bottom: 1.25rem; }
   .hero__line--indent { padding-left: 10vw; }
 }
 
@@ -366,13 +369,15 @@ em { font-style: italic; }
 .work__hero {
   grid-column: 1 / -1;
   position: relative; overflow: hidden;
-  aspect-ratio: 16 / 9;
+  height: min(56.25vw, 84svh);
   border-radius: 2px;
   background: color-mix(in srgb, var(--fg) 6%, var(--bg));
 }
 .work__zoom { display: block; width: 100%; height: 100%; overflow: hidden; }
+.work__shot .work__zoom { height: auto; }
+.work__hero img { width: 100%; height: 100%; object-fit: cover; }
+.work__shot img { width: 100%; height: auto; }
 .work__hero img, .work__shot img {
-  width: 100%; height: 100%; object-fit: cover;
   transform-origin: center;
   transition: transform 1.4s var(--ease-out), filter 1s var(--ease-out);
 }
@@ -413,17 +418,41 @@ em { font-style: italic; }
   display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); align-items: start;
 }
 .work__shot { overflow: hidden; border-radius: 2px; background: color-mix(in srgb, var(--fg) 6%, var(--bg)); }
-.work__shot--wide:first-child { grid-column: 1 / span 7; aspect-ratio: 4 / 3; }
-.work__shot--wide:last-child { grid-column: 8 / span 5; aspect-ratio: 4 / 5; margin-top: 18vh; }
-.work__shot--tall:first-child { grid-column: 1 / span 5; aspect-ratio: 4 / 5; margin-top: 12vh; }
-.work__shot--tall:last-child { grid-column: 7 / span 6; aspect-ratio: 1 / 1; }
-.work__shot--wide:first-child + .work__shot--tall { grid-column: 8 / span 5; aspect-ratio: 4 / 5; margin-top: 18vh; }
+.work__shot--wide:first-child { grid-column: 1 / span 7; }
+.work__shot--wide:last-child { grid-column: 7 / span 6; margin-top: 12vh; }
+.work__shot--tall:first-child { grid-column: 1 / span 5; margin-top: 10vh; }
+.work__shot--tall:last-child { grid-column: 7 / span 5; }
+.work__shot--wide:first-child + .work__shot--tall { grid-column: 9 / span 4; margin-top: 14vh; }
 
 @media (max-width: 900px) {
   .work__intro, .work--alt .work__intro { grid-column: 1 / -1; }
-  .work__steps { grid-column: 1 / -1; grid-template-columns: 1fr; gap: 2rem; }
-  .work__gallery { grid-template-columns: 1fr; }
-  .work__gallery .work__shot { grid-column: 1 / -1 !important; margin-top: 0 !important; aspect-ratio: 4 / 3 !important; }
+  .work__steps { grid-column: 1 / -1; }
+  .work__gallery .work__shot--wide:first-child { grid-column: 1 / span 8; }
+  .work__gallery .work__shot--wide:last-child { grid-column: 5 / span 8; margin-top: -2rem; }
+  .work__gallery { row-gap: 0; }
+}
+/* Telefono: step scorrevoli in orizzontale, galleria a cascata, testi più compatti */
+@media (max-width: 720px) {
+  .work { row-gap: 3rem; padding-block: 5rem; }
+  .work__name em { display: block; margin: .35rem 0 0; font-size: 2.1em; }
+  .work__meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .work__meta div:last-child { grid-column: 1 / -1; }
+  .work__hero { height: auto; aspect-ratio: 4 / 3; }
+  .work__steps {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scroll-padding-inline: var(--pad);
+    gap: 1.25rem; padding-bottom: .5rem; scrollbar-width: none;
+  }
+  .work__steps::-webkit-scrollbar { display: none; }
+  .work__steps > li { scroll-snap-align: start; }
+  .work__gallery { grid-template-columns: repeat(12, 1fr); gap: .75rem; }
+  .work__gallery .work__shot { margin-top: 0 !important; }
+  .work__gallery .work__shot:first-child { grid-column: 1 / span 10 !important; }
+  .work__gallery .work__shot:last-child { grid-column: 3 / span 10 !important; margin-top: 1rem !important; }
+  .work__gallery .work__shot--tall:first-child { grid-column: 1 / span 7 !important; }
+  .work__gallery .work__shot--tall:last-child { grid-column: 6 / span 7 !important; margin-top: 4rem !important; }
+  .work__gallery .work__shot--wide:first-child + .work__shot--tall { grid-column: 4 / span 9 !important; margin-top: 1rem !important; }
 }
 
 /* 9. CHI SONO ------------------------------------------------------------- */
@@ -482,7 +511,7 @@ em { font-style: italic; }
 .skills__disciplines li:hover p { max-height: 6rem; opacity: 1; }
 @media (hover: none) { .skills__disciplines li p { max-height: none; opacity: 1; } }
 
-.tools { margin-top: 1.5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 1.75rem 1rem; }
+.tools { margin-top: 1.5rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem 1rem; }
 .tool { position: relative; display: grid; justify-items: center; gap: .6rem; text-align: center; }
 .tool svg { width: 92px; height: 92px; transform: rotate(-90deg); }
 .tool circle { fill: none; stroke: var(--line); stroke-width: 1.5; }
@@ -498,25 +527,42 @@ em { font-style: italic; }
   .about__visual { max-width: 420px; }
   .timeline__list { grid-template-columns: 1fr 1fr; row-gap: 2.5rem; }
 }
-@media (max-width: 520px) { .timeline__list { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  .about { padding-block: 5rem; }
+  .about__grid { row-gap: 4rem; }
+  .about__visual { width: 78%; }
+  .about__hello { right: -22%; bottom: -1.75rem; }
+  .timeline, .skills { margin-top: 5rem; }
+  /* timeline verticale su telefono */
+  .timeline__list { grid-template-columns: 1fr; row-gap: 2rem; padding-left: 1.5rem; }
+  .timeline__list::before { left: 4px; right: auto; top: .4rem; bottom: .4rem; width: 1px; height: auto; transform-origin: top; transform: scaleY(var(--progress, 1)); }
+  .timeline__list li { padding-top: 0; }
+  .timeline__list li::before { top: .55rem; left: calc(-1.5rem); }
+  .tools { grid-template-columns: repeat(4, 1fr); gap: 1.25rem .5rem; }
+  .tool svg { width: 68px; height: 68px; }
+  .tool b { top: 34px; font-size: 1.25rem; }
+  .tool span { font-size: .6rem; letter-spacing: .1em; }
+  .values { padding-block: 4rem; }
+  .works__head { padding-top: 3rem; }
+}
 
 /* 10. CONTATTI & FOOTER --------------------------------------------------- */
 .contact {
   min-height: 100svh;
-  padding: clamp(6rem, 16vh, 12rem) var(--pad) 4rem;
-  display: grid; align-content: center; justify-items: center; text-align: center; gap: 2rem;
+  padding: clamp(5rem, 10vh, 8rem) var(--pad) 3rem;
+  display: grid; align-content: center; justify-items: center; text-align: center; gap: 1.25rem;
 }
 .contact__title { font-weight: 400; display: grid; justify-items: center; }
-.contact__line { display: block; overflow: hidden; font-family: var(--font-display); font-size: clamp(4rem, 15vw, 15rem); line-height: .9; letter-spacing: -.035em; padding-bottom: .06em; }
+.contact__line { display: block; overflow: hidden; font-family: var(--font-display); font-size: clamp(3.6rem, min(15vw, 22svh), 15rem); line-height: .9; letter-spacing: -.035em; padding-bottom: .06em; }
 .contact__line--script { font-family: var(--font-script); font-size: clamp(2.4rem, 6vw, 5.5rem); color: var(--accent); letter-spacing: 0; margin-top: -.2em; overflow: visible; padding: 0 .3em; }
 
 .contact__cta {
   position: relative; overflow: hidden;
   display: grid; place-items: center;
-  width: clamp(9rem, 16vw, 13rem); aspect-ratio: 1; border-radius: 50%;
+  width: clamp(8rem, min(14vw, 20svh), 12rem); aspect-ratio: 1; border-radius: 50%;
   border: 1px solid var(--fg);
   font-size: .8rem; letter-spacing: .3em; text-transform: uppercase; font-weight: 600;
-  margin: 1.5rem 0 .5rem;
+  margin: 1rem 0 .25rem;
 }
 .contact__cta-fill {
   position: absolute; inset: 0; background: var(--accent); border-radius: 50%;

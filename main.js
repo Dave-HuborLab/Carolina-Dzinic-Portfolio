@@ -216,7 +216,7 @@ function heroCanvas() {
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
   });
   gsap.to('.hero__script', {
-    xPercent: 25, ease: 'none',
+    xPercent: -8, ease: 'none',
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
   });
 }
