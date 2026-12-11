@@ -1,6 +1,8 @@
 # Carolina Dzinic — Portfolio
 
-Portfolio di Carolina Dzinic, graphic designer. È un sito statico a pagina singola in HTML, CSS e JavaScript, senza framework e senza fase di build, pensato per GitHub Pages.
+Portfolio di Carolina Dzinic, graphic designer. È un sito statico a pagina singola in HTML, CSS e JavaScript, senza framework e senza fase di build, pubblicato con GitHub Pages.
+
+**Sito online:** https://dave-huborlab.github.io/Carolina-Dzinic-Portfolio/
 
 ## Struttura
 
@@ -10,8 +12,9 @@ styles.css            stile (colori e font in :root, sezioni numerate)
 main.js               animazioni (GSAP + ScrollTrigger), smooth scroll (Lenis), cursore, lightbox
 assets/
   favicon.svg
+  og-image.jpg        anteprima 1200×630 per social e chat
   img/about/          ritratto
-  img/works/          immagini dei progetti (.webp)
+  img/works/          immagini dei progetti (.webp, ognuna anche in versione -1000 per i telefoni)
   vendor/             copie locali di GSAP 3.15, ScrollTrigger e Lenis 1.3
 .nojekyll             serve i file così come sono su GitHub Pages
 ```
@@ -21,7 +24,9 @@ assets/
 1. Su GitHub apri **Settings → Pages**.
 2. In **Build and deployment → Source** scegli **Deploy from a branch**.
 3. Seleziona il branch `main` e la cartella `/ (root)`, poi **Save**.
-4. Dopo un minuto il sito è online su `https://<utente>.github.io/Carolina-Dzinic-Portfolio/`.
+4. Dopo un minuto il sito è online su https://dave-huborlab.github.io/Carolina-Dzinic-Portfolio/
+
+Ogni modifica su `main` viene ripubblicata in automatico: il progresso si vede nella scheda **Actions** della repo.
 
 ## Vederlo in locale
 
@@ -34,18 +39,18 @@ python3 -m http.server 8000
 
 ## Come modificare i contenuti
 
-Nel codice, i punti da personalizzare sono segnati da commenti in maiuscolo (`SOSTITUISCI`, `EMAIL`, `SOCIAL`…).
+In `index.html` i punti da personalizzare sono segnati da commenti in maiuscolo: `NOME`, `IMMAGINE PRINCIPALE`, `FOTO PERSONALE`, `EMAIL`, `SOCIAL`.
 
 - **Testi e progetti:** in `index.html` ogni progetto è un blocco `<article class="work">`. Per aggiungerne uno, duplica un blocco e cambia testi e immagini.
 - **Colori di ogni progetto:** gli attributi `data-bg`, `data-fg` e `data-accent` dell'`<article>` decidono i colori che il sito assume quando il progetto è sullo schermo.
-- **Immagini:** mettile in `assets/img/works/`, preferibilmente in `.webp` larghe circa 2000px, e aggiorna `src`, `alt`, `width` e `height`.
+- **Immagini:** mettile in `assets/img/works/` in `.webp` larghe circa 2000px, più una copia larga 1000px con `-1000` nel nome (per i telefoni). Poi aggiorna `src`, `srcset`, `alt`, `width` e `height`.
 - **Social:** sostituisci gli `href` di Instagram, Behance e LinkedIn nella sezione Contatti.
 - **Livello degli strumenti:** l'attributo `data-level` (da 0 a 100) di ogni `.tool`.
 
 ## Accessibilità e prestazioni
 
 - Con `prefers-reduced-motion` attivo il sito disattiva loader, smooth scroll e animazioni.
-- Senza JavaScript tutto il contenuto resta visibile.
+- Senza JavaScript tutto il contenuto resta visibile. Se gli script non partono entro 6 secondi, o un'animazione non parte, gli elementi vengono mostrati comunque.
 - Le immagini usano `loading="lazy"` e dimensioni esplicite.
 - Le librerie sono servite in locale, senza CDN.
 - La navigazione da tastiera ha focus visibile e un link "Vai al contenuto".
