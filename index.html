@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="it" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carolina Dzinic — Graphic Designer</title>
+  <meta name="description" content="Portfolio di Carolina Dzinic, graphic designer: brand identity, editoria e web design. Rendere speciale qualcosa di ordinario e dargli nuova luce.">
+  <meta name="theme-color" content="#0f0e0d">
+
+  <!-- Open Graph: sostituisci l'URL con quello definitivo di GitHub Pages -->
+  <meta property="og:title" content="Carolina Dzinic — Graphic Designer">
+  <meta property="og:description" content="Brand identity, editoria e web design raccontati come storie.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/works/nicole-hero.webp">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Font: Bodoni Moda (display), Manrope (testo), Pinyon Script (firma) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Manrope:wght@300;400;500;600&family=Pinyon+Script&display=swap">
+
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    /* "js" = JavaScript attivo; "anim" = animazioni attive (non con movimento ridotto) */
+    (function (d) {
+      d.classList.replace('no-js', 'js');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('anim');
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Vai al contenuto</a>
+
+  <!-- ============ LOADER ============ -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__mono"><span>dc</span></div>
+    <div class="loader__count"><span class="loader__num">0</span></div>
+  </div>
+
+  <!-- ============ CURSORE PERSONALIZZATO (solo dispositivi con mouse) ============ -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"><span class="cursor__label">Guarda</span></div>
+  </div>
+
+  <!-- Texture "grana" sopra tutto il sito -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header">
+    <a href="#top" class="header__logo" aria-label="Carolina Dzinic — torna all'inizio">
+      <span class="mono">dc</span>
+    </a>
+    <nav class="header__nav" aria-label="Navigazione principale">
+      <ul>
+        <li><a href="#lavori" class="magnetic" data-strength="12">Lavori</a></li>
+        <li><a href="#chi-sono" class="magnetic" data-strength="12">Chi sono</a></li>
+        <li><a href="#contatti" class="magnetic" data-strength="12">Contatti</a></li>
+      </ul>
+    </nav>
+    <p class="header__index" aria-hidden="true"><span class="header__index-num">.00</span><span class="header__index-label">Intro</span></p>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" data-label="Intro" data-num=".00">
+      <canvas class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__light" aria-hidden="true"></div>
+
+      <div class="hero__inner">
+        <p class="hero__eyebrow"><span>Graphic Design Portfolio</span><span>Monza · Lecco · Milano</span></p>
+
+        <!-- NOME: sostituisci qui se serve -->
+        <h1 class="hero__title" aria-label="Carolina Dzinic">
+          <span class="hero__line"><span class="split-chars" aria-hidden="true">Carolina</span></span>
+          <span class="hero__line hero__line--indent"><span class="split-chars" aria-hidden="true">Dzinic</span></span>
+        </h1>
+        <p class="hero__script" aria-hidden="true">graphic designer</p>
+
+        <p class="hero__tagline split-words">Rendere speciale qualcosa di ordinario e dargli nuova&nbsp;luce.</p>
+      </div>
+
+      <a href="#valori" class="hero__scroll" aria-label="Scorri verso il basso">
+        <span>Scorri</span>
+        <span class="hero__scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ============ VALORI (marquee) ============ -->
+    <section class="values" id="valori" aria-label="Valori" data-label="Valori" data-num=".01">
+      <div class="values__track" aria-hidden="true">
+        <div class="values__row">
+          <span>passione</span><i>✦</i><span>informazione</span><i>✦</i><span>dedizione</span><i>✦</i><span>creatività</span><i>✦</i>
+          <span>passione</span><i>✦</i><span>informazione</span><i>✦</i><span>dedizione</span><i>✦</i><span>creatività</span><i>✦</i>
+        </div>
+      </div>
+      <ol class="values__list">
+        <li><span class="values__n">01.</span><h2>Passione</h2><p>Rendere speciale qualcosa di ordinario e dargli nuova luce.</p></li>
+        <li><span class="values__n">02.</span><h2>Informazione</h2><p>Informarsi, ricercare, in modo da portare novità e innovazione.</p></li>
+        <li><span class="values__n">03.</span><h2>Dedizione</h2><p>Un progetto riesce bene quando gli sono stati dedicati tempo e attenzione.</p></li>
+        <li><span class="values__n">04.</span><h2>Creatività</h2><p>Sperimentare nuovi metodi di comunicazione.</p></li>
+      </ol>
+    </section>
+
+    <!-- ============ LAVORI SELEZIONATI ============
+         Ogni <article class="work"> è un progetto.
+         data-bg / data-fg / data-accent = colori che il sito assume quando il progetto è in vista.
+         Per aggiungere un progetto: duplica un <article> e sostituisci testi e immagini. -->
+    <section class="works" id="lavori" aria-labelledby="works-title">
+      <header class="works__head">
+        <p class="eyebrow">.02 — Progetti portati a termine</p>
+        <h2 id="works-title" class="works__title split-words">Ogni progetto è una storia che aspettava la sua forma.</h2>
+      </header>
+
+      <!-- ---------- PROGETTO 1 ---------- -->
+      <article class="work" id="nicole-bertolini" data-bg="#171312" data-fg="#f1e8e0" data-accent="#e0cfc0" data-label="Nicole Bertolini" data-num=".02 / 1">
+        <div class="work__intro">
+          <p class="work__index">.02 / 1 <span>Brand Identity</span></p>
+          <h3 class="work__name">Nicole Bertolini <em>Permanent Makeup</em></h3>
+          <p class="work__headline split-words">Una firma che sa di seta e di fiducia.</p>
+          <p class="work__story">La cliente chiedeva un segno femminile, elegante e raffinato. Sono partita dalla sua firma: una linea sola, scritta a mano, che diventa promessa di cura e professionalità. Poi il colore — un rosa cipria che sussurra invece di gridare.</p>
+          <dl class="work__meta">
+            <div><dt>Anno</dt><dd>2020</dd></div>
+            <div><dt>Ruolo</dt><dd>Logo &amp; immagine coordinata</dd></div>
+            <div><dt>Settore</dt><dd>Estetica &amp; trucco permanente</dd></div>
+          </dl>
+        </div>
+
+        <!-- IMMAGINE PRINCIPALE: sostituisci src con l'immagine reale del progetto -->
+        <figure class="work__hero reveal-img" data-cursor="Guarda">
+          <button class="work__zoom" type="button" aria-label="Ingrandisci: logo Nicole Bertolini su pennello e seta">
+            <img src="assets/img/works/nicole-hero.webp" alt="Logo Nicole Bertolini in versione chiara su pennello da trucco e in versione scura su seta rosa cipria" width="2000" height="1124" loading="lazy" decoding="async">
+          </button>
+        </figure>
+
+        <ol class="work__steps">
+          <li><span>Step 01</span><h4>Concept</h4><p>Lavorare sulla firma per trasmettere fiducia, eleganza e femminilità.</p></li>
+          <li><span>Step 02</span><h4>Palette</h4><p>Colori tenui e femminili, fino alla scelta del rosa cipria.</p>
+            <ul class="swatches" aria-label="Palette colore">
+              <li style="--c:#000000">#000000</li><li style="--c:#EAE4DA">#EAE4DA</li><li style="--c:#E0CFC0">#E0CFC0</li>
+            </ul>
+          </li>
+          <li><span>Step 03</span><h4>Applicazioni</h4><p>Il logo vive su biglietti, packaging, accappatoi e timbri.</p></li>
+        </ol>
+
+        <div class="work__gallery">
+          <figure class="work__shot work__shot--wide" data-speed="-0.08" data-cursor="Guarda">
+            <button class="work__zoom" type="button" aria-label="Ingrandisci: applicazioni dell'immagine coordinata">
+              <img src="assets/img/works/nicole-stationery.webp" alt="Applicazioni dell'immagine coordinata Nicole Bertolini: accappatoio, biglietti da visita, timbro" width="2000" height="753" loading="lazy" decoding="async">
+            </button>
+          </figure>
+          <figure class="work__shot work__shot--tall" data-speed="0.1" data-cursor="Guarda">
+            <button class="work__zoom" type="button" aria-label="Ingrandisci: palette e logo">
+              <img src="assets/img/works/nicole-palette.webp" alt="Moodboard di colori cipria con il logo Nicole Bertolini e la palette" width="1467" height="1650" loading="lazy" decoding="async">
+            </button>
+          </figure>
+        </div>
+      </article>
+
+      <!-- ---------- PROGETTO 2 ---------- -->
+      <article class="work work--alt" id="clean-sea" data-bg="#0b1824" data-fg="#e6eef5" data-accent="#77abdb" data-label="Clean Sea Project" data-num=".02 / 2">
+        <div class="work__intro">
+          <p class="work__index">.02 / 2 <span>Brand Identity</span></p>
+          <h3 class="work__name">Clean Sea <em>Project</em></h3>
+          <p class="work__headline split-words">Il mare, prima che arrivi la plastica.</p>
+          <p class="work__story">Un'iniziativa per offrire alternative alla plastica sulle spiagge. Una tartaruga marina costruita con un sistema di ellissi porta incastrata nel guscio una bottiglietta: un contrasto che si nota subito e che resta addosso.</p>
+          <dl class="work__meta">
+            <div><dt>Anno</dt><dd>2019</dd></div>
+            <div><dt>Ruolo</dt><dd>Logo &amp; immagine coordinata</dd></div>
+            <div><dt>Tipo</dt><dd>Progetto scolastico</dd></div>
+          </dl>
+        </div>
+
+        <figure class="work__hero reveal-img" data-cursor="Guarda">
+          <button class="work__zoom" type="button" aria-label="Ingrandisci: logo Clean Sea Project">
+            <img src="assets/img/works/cleansea-hero.webp" alt="Logo Clean Sea Project, una tartaruga marina, in bianco sulle onde e in blu sulla sabbia" width="2000" height="1124" loading="lazy" decoding="async">
+          </button>
+        </figure>
+
+        <ol class="work__steps">
+          <li><span>Step 01</span><h4>Costruzione</h4><p>Ellissi che disegnano la tartaruga e la bottiglia nel guscio.</p></li>
+          <li><span>Step 02</span><h4>Forma &amp; colore</h4><p>Forme morbide, i blu dell'acqua; alla fine un blu profondo per la serietà del tema.</p>
+            <ul class="swatches" aria-label="Palette colore">
+              <li style="--c:#2A4B6D">#2A4B6D</li><li style="--c:#346A81">#346A81</li><li style="--c:#77ABDB">#77ABDB</li><li style="--c:#22505D">#22505D</li>
+            </ul>
+          </li>
+          <li><span>Step 03</span><h4>Immagine coordinata</h4><p>Dalla tazza del caffè alla borraccia: tutto biodegradabile e riciclabile.</p></li>
+        </ol>
+
+        <div class="work__gallery">
+          <figure class="work__shot work__shot--wide" data-speed="-0.06" data-cursor="Guarda">
+            <button class="work__zoom" type="button" aria-label="Ingrandisci: tazza e packaging">
+              <img src="assets/img/works/cleansea-mug.webp" alt="Packaging in cartone e tazza smaltata con il logo Clean Sea Project" width="2000" height="1124" loading="lazy" decoding="async">
+            </button>
+          </figure>
+          <figure class="work__shot work__shot--wide" data-speed="0.08" data-cursor="Guarda">
+            <button class="work__zoom" type="button" aria-label="Ingrandisci: set di applicazioni">
+              <img src="assets/img/works/cleansea-set.webp" alt="Set di applicazioni Clean Sea: bicchieri, borse di tela, brick d'acqua" width="2000" height="1124" loading="lazy" decoding="async">
+            </button>
+          </figure>
+        </div>
+      </article>
+
+      <!-- ---------- PROGETTO 3 ---------- -->
+      <article class="work" id="contemporaneity" data-bg="#0d1a19" data-fg="#e8efec" data-accent="#7fb5ad" data-label="Contemporaneity" data-num=".02 / 3">
+        <div class="work__intro">
+          <p class="work__index">.02 / 3 <span>Editoria</span></p>
+          <h3 class="work__name">Contemporaneity <em>Rivista</em></h3>
+          <p class="work__headline split-words">Il presente, sfogliato con calma.</p>
+          <p class="work__story">Una rivista indipendente che tiene insieme libri, cinema, viaggi, scienza, benessere e moda: tutto ciò che è attuale. Ho scelto un registro elegante e serioso, dove la copertina è una soglia e le pagine interne un respiro lungo.</p>
+          <dl class="work__meta">
+            <div><dt>Anno</dt><dd>2018</dd></div>
+            <div><dt>Ruolo</dt><dd>Layout copertina &amp; interni</dd></div>
+            <div><dt>Tipo</dt><dd>Progetto scolastico</dd></div>
+          </dl>
+        </div>
+
+        <figure class="work__hero reveal-img" data-cursor="Guarda">
+          <button class="work__zoom" type="button" aria-label="Ingrandisci: rivista Contemporaneity">
+            <img src="assets/img/works/rivista-hero.webp" alt="La rivista Contemporaneity aperta su lenzuola bianche accanto a una tazza di cappuccino" width="2000" height="1017" loading="lazy" decoding="async">
+          </button>
+        </figure>
+
+        <ol class="work__steps">
+          <li><span>Step 01</span><h4>Stile</h4><p>Un design elegante e serioso, coerente in ogni pagina.</p></li>
+          <li><span>Step 02</span><h4>Copertina</h4><p>La parte più importante: sofisticata, riconoscibile, in linea con la comunicazione.</p></li>
+          <li><span>Step 03</span><h4>Interni</h4><p>Lo stesso linguaggio, per raccontare gli argomenti in modo accattivante.</p></li>
+        </ol>
+
+        <div class="work__gallery">
+          <figure class="work__shot work__shot--tall" data-speed="-0.1" data-cursor="Guarda">
+            <button class="work__zoom" type="button" aria-label="Ingrandisci: pagine interne">
+              <img src="assets/img/works/rivista-pages.webp" alt="Pagine interne e dorso della rivista Contemporaneity" width="1556" height="1650" loading="lazy" decoding="async">
+            </button>
+          </figure>
+          <figure class="work__shot work__shot--tall" data-speed="0.08" data-cursor="Guarda">
+            <button class="work__zoom" type="button" aria-label="Ingrandisci: moodboard">
+              <img src="assets/img/works/rivista-mood.webp" alt="Moodboard della rivista: e-reader, velluto verde petrolio, chicchi di caffè" width="1321" height="1650" loading="lazy" decoding="async">
+            </button>
+          </figure>
+        </div>
+      </article>
+
+      <!-- ---------- PROGETTO 4 ---------- -->
+      <article class="work work--alt" id="sustainia" data-bg="#1c1b17" data-fg="#ece8df" data-accent="#b7b29e" data-label="Sustainia" data-num=".02 / 4">
+        <div class="work__intro">
+          <p class="work__index">.02 / 4 <span>Web Design · UI/UX</span></p>
+          <h3 class="work__name">Sustainia <em>sustainable life</em></h3>
+          <p class="work__headline split-words">Abitare il bosco, senza ferirlo.</p>
+          <p class="work__story">Un'architettura moderna immersa nella natura, costruita con materiali che valorizzano l'ambiente. Prima il logo — due pietre in equilibrio — poi un sito che accompagna l'acquirente giusto dentro la quiete degli interni.</p>
+          <dl class="work__meta">
+            <div><dt>Anno</dt><dd>2023</dd></div>
+            <div><dt>Ruolo</dt><dd>Logo, UI &amp; UX</dd></div>
+            <div><dt>Tipo</dt><dd>Progetto personale</dd></div>
+          </dl>
+        </div>
+
+        <figure class="work__hero reveal-img" data-cursor="Guarda">
+          <button class="work__zoom" type="button" aria-label="Ingrandisci: brand Sustainia">
+            <img src="assets/img/works/sustainia-hero.webp" alt="Logo Sustainia sustainable life su fotografie di interni scuri e chiari" width="2000" height="1124" loading="lazy" decoding="async">
+          </button>
+        </figure>
+
+        <ol class="work__steps">
+          <li><span>Step 01</span><h4>Identità</h4><p>Logo e immagine per la sponsorizzazione dell'edificio.</p></li>
+          <li><span>Step 02</span><h4>Homepage</h4><p>Il progetto in breve, con i punti focus dell'architettura.</p></li>
+          <li><span>Step 03</span><h4>Interni</h4><p>Una pagina dedicata all'interior design e agli appartamenti.</p></li>
+        </ol>
+
+        <div class="work__gallery">
+          <figure class="work__shot work__shot--wide" data-speed="-0.06" data-cursor="Guarda">
+            <button class="work__zoom" type="button" aria-label="Ingrandisci: varianti colore del logo">
+              <img src="assets/img/works/sustainia-logos.webp" alt="Quattro varianti colore del logo Sustainia: sabbia, salvia, pietra e terra" width="2000" height="1124" loading="lazy" decoding="async">
+            </button>
+          </figure>
+          <figure class="work__shot work__shot--wide" data-speed="0.08" data-cursor="Guarda">
+            <button class="work__zoom" type="button" aria-label="Ingrandisci: pagine del sito">
+              <img src="assets/img/works/sustainia-web.webp" alt="Schermate del sito Sustainia: homepage con la casa nel bosco e pagina degli interni" width="2000" height="1124" loading="lazy" decoding="async">
+            </button>
+          </figure>
+        </div>
+      </article>
+
+      <!-- ---------- PROGETTO 5 ---------- -->
+      <article class="work" id="frabi" data-bg="#15120e" data-fg="#f0ece6" data-accent="#c9954a" data-label="Frabi Bistrot" data-num=".02 / 5">
+        <div class="work__intro">
+          <p class="work__index">.02 / 5 <span>Brand &amp; Web Design</span></p>
+          <h3 class="work__name">Frabi <em>Mediterranean lifestyle</em></h3>
+          <p class="work__headline split-words">La tradizione, apparecchiata di nuovo.</p>
+          <p class="work__story">Un bistrot milanese che è ristorante, lounge bar e caffetteria. Ho cercato i colori del Mediterraneo — terracotta, oliva, blu profondo — e un ramo d'ulivo leggero come una firma, per rileggere la tradizione con occhi moderni.</p>
+          <dl class="work__meta">
+            <div><dt>Anno</dt><dd>2023</dd></div>
+            <div><dt>Ruolo</dt><dd>Immagine coordinata, UI &amp; UX</dd></div>
+            <div><dt>Tipo</dt><dd>Progetto personale</dd></div>
+          </dl>
+        </div>
+
+        <figure class="work__hero reveal-img" data-cursor="Guarda">
+          <button class="work__zoom" type="button" aria-label="Ingrandisci: insegna e sottobicchieri Frabi">
+            <img src="assets/img/works/frabi-hero.webp" alt="Insegna, vetrina e sottobicchieri con il logo Frabi Mediterranean lifestyle" width="2000" height="1124" loading="lazy" decoding="async">
+          </button>
+        </figure>
+
+        <ol class="work__steps">
+          <li><span>Step 01</span><h4>Immagine coordinata</h4><p>Elementi e colori della tradizione mediterranea, in chiave moderna.</p>
+            <ul class="swatches" aria-label="Palette colore">
+              <li style="--c:#F0ECE6">#F0ECE6</li><li style="--c:#A3742D">#A3742D</li><li style="--c:#0E3E62">#0E3E62</li><li style="--c:#747923">#747923</li>
+            </ul>
+          </li>
+          <li><span>Step 02</span><h4>Sito web</h4><p>Homepage, location e interni: l'atmosfera prima ancora del tavolo.</p></li>
+          <li><span>Step 03</span><h4>Menù</h4><p>Piatti, prezzi e l'origine degli ingredienti, tutti made in Italy.</p></li>
+        </ol>
+
+        <div class="work__gallery">
+          <figure class="work__shot work__shot--wide" data-speed="-0.08" data-cursor="Guarda">
+            <button class="work__zoom" type="button" aria-label="Ingrandisci: varianti colore del logo">
+              <img src="assets/img/works/frabi-palette.webp" alt="Il logo Frabi declinato su terracotta, blu, oliva e crema" width="1996" height="1650" loading="lazy" decoding="async">
+            </button>
+          </figure>
+          <figure class="work__shot work__shot--wide" data-speed="0.06" data-cursor="Guarda">
+            <button class="work__zoom" type="button" aria-label="Ingrandisci: sito web Frabi">
+              <img src="assets/img/works/frabi-web.webp" alt="Schermate del sito Frabi con la forchetta di spaghetti e la sezione ingredienti" width="2000" height="1124" loading="lazy" decoding="async">
+            </button>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ CHI SONO ============ -->
+    <section class="about" id="chi-sono" aria-labelledby="about-title" data-bg="#efebe5" data-fg="#1b1918" data-accent="#8a6a55" data-label="Chi sono" data-num=".03">
+      <div class="about__grid">
+        <div class="about__visual">
+          <!-- FOTO PERSONALE: sostituisci con un ritratto in alta risoluzione -->
+          <figure class="about__photo reveal-img">
+            <img src="assets/img/about/portrait.webp" alt="Ritratto in bianco e nero di Carolina Dzinic" width="555" height="919" loading="lazy" decoding="async">
+          </figure>
+          <p class="about__hello" aria-hidden="true">ciao</p>
+        </div>
+
+        <div class="about__text">
+          <p class="eyebrow">.03 — Chi sono?</p>
+          <h2 id="about-title" class="about__title split-words">Mi chiamo Carolina e disegno il modo in cui le cose si fanno ricordare.</h2>
+          <div class="about__bio">
+            <p>La passione per la grafica è nata tra i corridoi del <strong>liceo artistico della Villa Reale di Monza</strong>, dove mi sono diplomata nel 2017 con indirizzo grafico. Ho continuato all'<strong>ISGMD di Lecco</strong>, conseguendo un attestato europeo in <em>graphic design e art direction</em>.</p>
+            <p>Da allora lavoro tra carta e schermo: loghi, immagini coordinate, campagne, social, siti e app. Cerco sempre lo stesso momento — quello in cui un'idea smette di essere un'idea e diventa un segno.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIMELINE -->
+      <div class="timeline">
+        <h3 class="timeline__title">esperienze lavorative</h3>
+        <ol class="timeline__list">
+          <li><span class="timeline__year">2019</span><p><strong>Stage curricolare</strong> presso l'agenzia grafica <strong>AD Sphera</strong>, Lecco.</p></li>
+          <li><span class="timeline__year">2020</span><p><strong>Stage curricolare</strong> presso la tipografia <strong>Polaris</strong>.</p></li>
+          <li><span class="timeline__year">2020 — 2021</span><p><strong>Graphic Designer junior</strong> presso <strong>Micys Company S.p.A.</strong> (Pupa).</p></li>
+          <li><span class="timeline__year">2021 — 2023</span><p><strong>Graphic Designer</strong> presso <strong>Tecma Solutions S.p.A.</strong></p></li>
+        </ol>
+      </div>
+
+      <!-- COMPETENZE -->
+      <div class="skills">
+        <div class="skills__disciplines">
+          <h3 class="eyebrow">Cosa faccio</h3>
+          <ul>
+            <li><span>Grafica tradizionale</span><p>Impaginazioni, loghi, immagini coordinate, esecutivi per la stampa.</p></li>
+            <li><span>Comunicazione</span><p>Campagne pubblicitarie costruite sulle regole della comunicazione.</p></li>
+            <li><span>Social</span><p>Post e campagne per Instagram, Facebook e TikTok.</p></li>
+            <li><span>Web Design</span><p>Banner, newsletter e piccoli siti in WordPress: e-commerce, blog, vetrine.</p></li>
+            <li><span>App Design</span><p>Interfacce ed esperienze per applicazioni.</p></li>
+          </ul>
+        </div>
+        <div class="skills__tools">
+          <h3 class="eyebrow">Strumenti</h3>
+          <!-- data-level = livello di padronanza (0–100) -->
+          <ul class="tools">
+            <li class="tool" data-level="92"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle class="tool__arc" cx="50" cy="50" r="44"/></svg><b>Ps</b><span>Photoshop</span></li>
+            <li class="tool" data-level="86"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle class="tool__arc" cx="50" cy="50" r="44"/></svg><b>Ai</b><span>Illustrator</span></li>
+            <li class="tool" data-level="92"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle class="tool__arc" cx="50" cy="50" r="44"/></svg><b>Id</b><span>InDesign</span></li>
+            <li class="tool" data-level="83"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle class="tool__arc" cx="50" cy="50" r="44"/></svg><b>Xd</b><span>Adobe XD</span></li>
+            <li class="tool" data-level="88"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle class="tool__arc" cx="50" cy="50" r="44"/></svg><b>Lr</b><span>Lightroom</span></li>
+            <li class="tool" data-level="73"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle class="tool__arc" cx="50" cy="50" r="44"/></svg><b>Ae</b><span>After Effects</span></li>
+            <li class="tool" data-level="70"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle class="tool__arc" cx="50" cy="50" r="44"/></svg><b>Dn</b><span>Dimension</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTATTI ============ -->
+    <section class="contact" id="contatti" aria-labelledby="contact-title" data-bg="#0f0e0d" data-fg="#efe9e1" data-accent="#e0cfc0" data-label="Contatti" data-num=".04">
+      <p class="eyebrow">.04 — Contatti</p>
+      <h2 id="contact-title" class="contact__title">
+        <span class="contact__line"><span class="split-chars" aria-hidden="true">Parliamo</span></span>
+        <span class="contact__line contact__line--script" aria-hidden="true">del tuo progetto</span>
+        <span class="visually-hidden">Parliamo del tuo progetto</span>
+      </h2>
+
+      <!-- EMAIL: sostituisci se cambia -->
+      <a class="contact__cta magnetic" data-strength="30" href="mailto:dziniccarolina@gmail.com">
+        <span class="contact__cta-fill" aria-hidden="true"></span>
+        <span class="contact__cta-text">Scrivimi</span>
+      </a>
+      <a class="contact__mail" href="mailto:dziniccarolina@gmail.com">dziniccarolina@gmail.com</a>
+
+      <!-- SOCIAL: sostituisci gli href con i profili reali -->
+      <ul class="contact__social">
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener" class="magnetic" data-strength="10">Instagram</a></li>
+        <li><a href="https://www.behance.net/" target="_blank" rel="noopener" class="magnetic" data-strength="10">Behance</a></li>
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="magnetic" data-strength="10">LinkedIn</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" data-label="Fine" data-num=".05">
+    <svg class="footer__sign" viewBox="0 0 600 160" aria-hidden="true">
+      <path class="footer__flourish" d="M10 120 C 90 100, 150 118, 230 114 S 420 70, 590 40"/>
+      <text x="215" y="118">dc</text>
+    </svg>
+    <div class="footer__bar">
+      <p>© <span class="footer__year">2026</span> Carolina Dzinic — Graphic Designer</p>
+      <a href="#top" class="footer__top magnetic" data-strength="14">Torna su ↑</a>
+    </div>
+  </footer>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <dialog class="lightbox" aria-label="Immagine ingrandita">
+    <button class="lightbox__close" type="button" aria-label="Chiudi">Chiudi ✕</button>
+    <img class="lightbox__img" src="" alt="">
+  </dialog>
+
+  <!-- Librerie (copie locali: nessuna dipendenza da CDN) -->
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
