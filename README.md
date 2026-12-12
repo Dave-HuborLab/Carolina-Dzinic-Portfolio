@@ -49,6 +49,23 @@ In `index.html` i punti da personalizzare sono segnati da commenti in maiuscolo:
 - **Social:** sostituisci gli `href` di Instagram, Behance e LinkedIn nella sezione Contatti.
 - **Livello degli strumenti:** l'attributo `data-level` (da 0 a 100) di ogni `.tool`.
 
+## Font calligrafico (Islandia)
+
+Le scritte corsive usano **Islandia** di Motokiwo. Il file del font non è nel
+repository: la versione demo di Dafont è solo per uso personale e la licenza ne
+vieta la ridistribuzione, quindi non si può pubblicare qui.
+
+Per attivarlo:
+
+1. acquista la licenza commerciale (link nel file della demo:
+   <https://creativemarket.com/Motokiwo>);
+2. carica il file in `assets/fonts/` con il nome `Islandia.woff2` (oppure
+   `Islandia.ttf`).
+
+Il CSS lo usa subito, senza altre modifiche. Finché il file manca, il sito mostra
+il fallback Google **Pinyon Script**. Se il font è installato sul computer, il
+browser lo usa già, anche senza file nel repository.
+
 ## Accessibilità e prestazioni
 
 - Con `prefers-reduced-motion` attivo il sito disattiva loader, smooth scroll e animazioni.
