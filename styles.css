@@ -19,9 +19,9 @@
 /* 1. VARIABILI ------------------------------------------------------------ */
 :root {
   /* Colori di base: il JS li anima quando cambia sezione/progetto */
-  --bg: #0f0e0d;          /* nero caldo */
-  --fg: #efe9e1;          /* bianco sporco caldo */
-  --accent: #e0cfc0;      /* rosa cipria, l'accento della firma */
+  --bg: #f3ede3;          /* crema, come la copertina del portfolio */
+  --fg: #2a2623;          /* testo: marrone quasi nero */
+  --accent: #8a6a55;      /* accento caldo (cambia con ogni progetto) */
   --muted: color-mix(in srgb, var(--fg) 62%, var(--bg));
   --line: color-mix(in srgb, var(--fg) 16%, transparent);
 
@@ -120,7 +120,7 @@ em { font-style: italic; }
 .js .loader {
   position: fixed; inset: 0; z-index: 900;
   display: grid; place-items: center;
-  background: #0f0e0d; color: #efe9e1;
+  background: #f3ede3; color: #2a2623;
 }
 .loader__mono span {
   font-family: var(--font-script);
@@ -168,11 +168,16 @@ em { font-style: italic; }
   .js body, .js a, .js button { cursor: none; }
 }
 
+/* Sfondo fisso: crema con l'ombra delle foglie (funziona anche su iPhone) */
+.backdrop {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--bg) url("assets/img/sfondo-crema.webp") center / cover no-repeat;
+}
 .grain {
   position: fixed; inset: -50%; z-index: 800; pointer-events: none;
   width: 200%; height: 200%;
-  opacity: .07;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: .045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: grain 1.2s steps(6) infinite;
 }
 @keyframes grain {
@@ -190,6 +195,10 @@ em { font-style: italic; }
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
   padding: 0 var(--pad);
   color: var(--fg);
+  /* fondo crema velato: il menu resta leggibile sopra testi e immagini */
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom: 1px solid color-mix(in srgb, var(--fg) 8%, transparent);
   transition: transform .6s var(--ease-out);
 }
 .header.is-hidden { transform: translateY(-110%); }
@@ -375,30 +384,24 @@ em { font-style: italic; }
 .work__meta dt { font-size: .68rem; letter-spacing: .26em; text-transform: uppercase; color: var(--muted); }
 .work__meta dd { font-family: var(--font-display); font-size: 1.15rem; }
 
-.work__hero {
-  grid-column: 1 / -1;
-  position: relative; overflow: hidden;
-  height: min(56.25vw, 84svh);
-  border-radius: 2px;
-  background: color-mix(in srgb, var(--fg) 6%, var(--bg));
-}
-.work__zoom { display: block; width: 100%; height: 100%; overflow: hidden; }
-.work__shot .work__zoom { height: auto; }
-.work__hero img { width: 100%; height: 100%; object-fit: cover; }
-.work__shot img { width: 100%; height: auto; }
+/* Immagini dei progetti: sempre intere (mai ritagliate), una sotto l'altra.
+   Larghe quanto la colonna, ma mai più alte dello schermo. */
+.work__hero { grid-column: 1 / -1; }
+.work__zoom { display: block; width: 100%; }
 .work__hero img, .work__shot img {
-  transform-origin: center;
-  transition: transform 1.4s var(--ease-out), filter 1s var(--ease-out);
+  display: block;
+  /* width + height:auto usano le proporzioni degli attributi width/height:
+     lo spazio è riservato anche prima che l'immagine sia caricata */
+  width: 100%; height: auto;
+  max-height: 88svh;
+  object-fit: contain;          /* se va limitata in altezza, resta intera (mai tagliata) */
+  /* ombra che segue i bordi reali dell'immagine */
+  filter: drop-shadow(0 16px 28px rgba(60, 45, 30, .22));
+  transition: filter .8s var(--ease-out);
 }
-/* L'immagine "respira" al passaggio del mouse */
-.work__hero:hover img, .work__shot:hover img,
-.work__zoom:focus-visible img { transform: scale(1.045); }
-.work__hero::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(to top, color-mix(in srgb, var(--bg) 45%, transparent), transparent 40%);
-  opacity: .9; transition: opacity 1s var(--ease-out);
+.work__hero:hover img, .work__shot:hover img, .work__zoom:focus-visible img {
+  filter: drop-shadow(0 22px 36px rgba(60, 45, 30, .32)) brightness(1.03);
 }
-.work__hero:hover::after { opacity: 0; }
 
 .work__steps {
   grid-column: 2 / span 10;
@@ -424,22 +427,12 @@ em { font-style: italic; }
 
 .work__gallery {
   grid-column: 1 / -1;
-  display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); align-items: start;
+  display: grid; grid-template-columns: 1fr; row-gap: clamp(1.5rem, 4vw, 3rem);
 }
-.work__shot { overflow: hidden; border-radius: 2px; background: color-mix(in srgb, var(--fg) 6%, var(--bg)); }
-.work__shot .work__zoom { min-height: 8rem; }
-.work__shot--wide:first-child { grid-column: 1 / span 7; }
-.work__shot--wide:last-child { grid-column: 7 / span 6; margin-top: 12vh; }
-.work__shot--tall:first-child { grid-column: 1 / span 5; margin-top: 10vh; }
-.work__shot--tall:last-child { grid-column: 7 / span 5; }
-.work__shot--wide:first-child + .work__shot--tall { grid-column: 9 / span 4; margin-top: 14vh; }
 
 @media (max-width: 900px) {
   .work__intro, .work--alt .work__intro { grid-column: 1 / -1; }
   .work__steps { grid-column: 1 / -1; }
-  .work__gallery .work__shot--wide:first-child { grid-column: 1 / span 8; }
-  .work__gallery .work__shot--wide:last-child { grid-column: 5 / span 8; margin-top: -2rem; }
-  .work__gallery { row-gap: 0; }
 }
 /* Telefono: step scorrevoli in orizzontale, galleria a cascata, testi più compatti */
 @media (max-width: 720px) {
@@ -447,7 +440,6 @@ em { font-style: italic; }
   .work__name em { display: block; margin: .35rem 0 0; font-size: 2.1em; }
   .work__meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
   .work__meta div:last-child { grid-column: 1 / -1; }
-  .work__hero { height: auto; aspect-ratio: 4 / 3; }
   .work__steps {
     grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%;
     overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
@@ -456,13 +448,7 @@ em { font-style: italic; }
   }
   .work__steps::-webkit-scrollbar { display: none; }
   .work__steps > li { scroll-snap-align: start; }
-  .work__gallery { grid-template-columns: repeat(12, 1fr); gap: .75rem; }
-  .work__gallery .work__shot { margin-top: 0 !important; }
-  .work__gallery .work__shot:first-child { grid-column: 1 / span 10 !important; }
-  .work__gallery .work__shot:last-child { grid-column: 3 / span 10 !important; margin-top: 1rem !important; }
-  .work__gallery .work__shot--tall:first-child { grid-column: 1 / span 7 !important; }
-  .work__gallery .work__shot--tall:last-child { grid-column: 6 / span 7 !important; margin-top: 4rem !important; }
-  .work__gallery .work__shot--wide:first-child + .work__shot--tall { grid-column: 4 / span 9 !important; margin-top: 1rem !important; }
+  .work__gallery { row-gap: 1.25rem; }
 }
 
 /* 9. CHI SONO ------------------------------------------------------------- */
@@ -599,7 +585,7 @@ em { font-style: italic; }
 /* 11. LIGHTBOX ------------------------------------------------------------ */
 .lightbox {
   border: 0; padding: 0; margin: 0; max-width: none; max-height: none;
-  width: 100vw; height: 100dvh; background: rgba(10, 9, 8, .94); color: #efe9e1;
+  width: 100vw; height: 100dvh; background: rgba(243, 237, 227, .97); color: #2a2623;
   display: none;
 }
 .lightbox[open] { display: grid; place-items: center; animation: fade .5s var(--ease-out); }
@@ -620,6 +606,11 @@ em { font-style: italic; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-  .grain { animation: none; }
+  /* Sfondo fisso: crema con l'ombra delle foglie (funziona anche su iPhone) */
+.backdrop {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--bg) url("assets/img/sfondo-crema.webp") center / cover no-repeat;
+}
+.grain { animation: none; }
   .values__row { animation: none; }
 }

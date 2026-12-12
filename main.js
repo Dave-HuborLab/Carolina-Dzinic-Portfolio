@@ -224,7 +224,7 @@ function heroCanvas() {
 }
 
 /* 6. COLORE PER SEZIONE + INDICE NELL'HEADER ----------------------------- */
-const DEFAULT_THEME = { bg: '#0f0e0d', fg: '#efe9e1', accent: '#e0cfc0' };
+const DEFAULT_THEME = { bg: '#f3ede3', fg: '#2a2623', accent: '#8a6a55' };
 const themeMeta = $('meta[name="theme-color"]');
 let currentLabel = '';
 
@@ -303,29 +303,19 @@ function scrollAnimations() {
     });
   });
 
-  // Immagini principali: si "aprono" dal basso e l'immagine respira (scala) mentre scorri
+  // Immagini principali: si "aprono" dal basso (senza zoom: l'immagine resta sempre intera)
   $$('.reveal-img').forEach((fig) => {
-    const img = $('img', fig);
     gsap.to(fig, {
-      clipPath: 'inset(0% 0 0 0)', duration: 1.6, ease: 'expo.inOut',
+      clipPath: 'inset(0% 0 0 0)', duration: 1.4, ease: 'expo.inOut',
       scrollTrigger: { trigger: fig, start: 'top 95%' },
-    });
-    gsap.fromTo(img, { scale: 1.15, yPercent: -4 }, {
-      scale: 1, yPercent: 4, ease: 'none',
-      scrollTrigger: { trigger: fig, start: 'top bottom', end: 'bottom top', scrub: true },
     });
   });
 
-  // Galleria: parallax a velocità diverse
+  // Galleria: le immagini compaiono con una leggera salita, una sotto l'altra
   $$('.work__shot').forEach((shot) => {
-    const speed = parseFloat(shot.dataset.speed || 0);
     gsap.to(shot, {
-      opacity: 1, duration: 1.4, ease: 'power2.out',
+      opacity: 1, y: 0, startAt: { y: 30 }, duration: 1.2, ease: 'power2.out',
       scrollTrigger: { trigger: shot, start: 'top 98%' },
-    });
-    gsap.fromTo(shot, { yPercent: speed * 100 }, {
-      yPercent: -speed * 100, ease: 'none',
-      scrollTrigger: { trigger: shot, start: 'top bottom', end: 'bottom top', scrub: true },
     });
   });
 
@@ -524,3 +514,13 @@ window.__siteReady = true;
   ScrollTrigger.refresh();
 });
 window.addEventListener('load', () => ScrollTrigger.refresh());
+
+// Quando un'immagine (caricata in ritardo) arriva, ricalcola le posizioni delle animazioni
+let refreshTimer;
+$$('main img').forEach((img) => {
+  if (img.complete) return;
+  img.addEventListener('load', () => {
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 200);
+  }, { once: true });
+});

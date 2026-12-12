@@ -42,7 +42,9 @@ python3 -m http.server 8000
 In `index.html` i punti da personalizzare sono segnati da commenti in maiuscolo: `NOME`, `IMMAGINE PRINCIPALE`, `FOTO PERSONALE`, `EMAIL`, `SOCIAL`.
 
 - **Testi e progetti:** in `index.html` ogni progetto è un blocco `<article class="work">`. Per aggiungerne uno, duplica un blocco e cambia testi e immagini.
-- **Colori di ogni progetto:** gli attributi `data-bg`, `data-fg` e `data-accent` dell'`<article>` decidono i colori che il sito assume quando il progetto è sullo schermo.
+- **Sfondo:** crema con l'ombra delle foglie della copertina del PDF (`assets/img/sfondo-crema.webp`). Il colore crema è `--bg` in `styles.css`.
+- **Colore d'accento di ogni progetto:** l'attributo `data-accent` dell'`<article>` (numeri, step, dettagli) cambia quando il progetto è sullo schermo.
+- **Immagini dei progetti:** sono mostrate sempre intere, una sotto l'altra, mai più alte dello schermo.
 - **Immagini:** mettile in `assets/img/works/` in `.webp` larghe circa 2000px, più una copia larga 1000px con `-1000` nel nome (per i telefoni). Poi aggiorna `src`, `srcset`, `alt`, `width` e `height`.
 - **Social:** sostituisci gli `href` di Instagram, Behance e LinkedIn nella sezione Contatti.
 - **Livello degli strumenti:** l'attributo `data-level` (da 0 a 100) di ogni `.tool`.

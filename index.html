@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Carolina Dzinic — Graphic Designer</title>
   <meta name="description" content="Portfolio di Carolina Dzinic, graphic designer: brand identity, editoria e web design. Rendere speciale qualcosa di ordinario e dargli nuova luce.">
-  <meta name="theme-color" content="#0f0e0d">
+  <meta name="theme-color" content="#f3ede3">
 
   <!-- Anteprima per social e chat (WhatsApp, LinkedIn…): se cambia l'indirizzo del sito, aggiorna questi URL -->
   <link rel="canonical" href="https://dave-huborlab.github.io/Carolina-Dzinic-Portfolio/">
@@ -53,6 +53,9 @@
     <div class="cursor__dot"></div>
     <div class="cursor__ring"><span class="cursor__label">Guarda</span></div>
   </div>
+
+  <!-- Sfondo crema con ombra di foglie (dalla copertina del portfolio PDF) -->
+  <div class="backdrop" aria-hidden="true"></div>
 
   <!-- Texture "grana" sopra tutto il sito -->
   <div class="grain" aria-hidden="true"></div>
@@ -117,7 +120,7 @@
 
     <!-- ============ LAVORI SELEZIONATI ============
          Ogni <article class="work"> è un progetto.
-         data-bg / data-fg / data-accent = colori che il sito assume quando il progetto è in vista.
+         data-accent = colore d'accento che il sito assume quando il progetto è in vista (lo sfondo resta crema).
          Per aggiungere un progetto: duplica un <article> e sostituisci testi e immagini. -->
     <section class="works" id="lavori" aria-labelledby="works-title">
       <header class="works__head">
@@ -126,7 +129,7 @@
       </header>
 
       <!-- ---------- PROGETTO 1 ---------- -->
-      <article class="work" id="nicole-bertolini" data-bg="#171312" data-fg="#f1e8e0" data-accent="#e0cfc0" data-label="Nicole Bertolini" data-num=".02 / 1">
+      <article class="work" id="nicole-bertolini" data-bg="#f3ede3" data-fg="#2a2623" data-accent="#a07f68" data-label="Nicole Bertolini" data-num=".02 / 1">
         <div class="work__intro">
           <p class="work__index">.02 / 1 <span>Brand Identity</span></p>
           <h3 class="work__name">Nicole Bertolini <em>Permanent Makeup</em></h3>
@@ -159,19 +162,19 @@
         <div class="work__gallery">
           <figure class="work__shot work__shot--wide" data-speed="-0.08" data-cursor="Guarda">
             <button class="work__zoom" type="button" aria-label="Ingrandisci: applicazioni dell'immagine coordinata">
-              <img src="assets/img/works/nicole-stationery.webp" srcset="assets/img/works/nicole-stationery-1000.webp 1000w, assets/img/works/nicole-stationery.webp 2000w" sizes="(max-width: 720px) 90vw, 55vw" alt="Applicazioni dell'immagine coordinata Nicole Bertolini: accappatoio, biglietti da visita, timbro" width="2000" height="753" loading="lazy" decoding="async">
+              <img src="assets/img/works/nicole-stationery.webp" srcset="assets/img/works/nicole-stationery-1000.webp 1000w, assets/img/works/nicole-stationery.webp 2000w" sizes="(max-width: 720px) 100vw, 95vw" alt="Applicazioni dell'immagine coordinata Nicole Bertolini: accappatoio, biglietti da visita, timbro" width="2000" height="753" loading="lazy" decoding="async">
             </button>
           </figure>
           <figure class="work__shot work__shot--tall" data-speed="0.1" data-cursor="Guarda">
             <button class="work__zoom" type="button" aria-label="Ingrandisci: palette e logo">
-              <img src="assets/img/works/nicole-palette.webp" srcset="assets/img/works/nicole-palette-1000.webp 1000w, assets/img/works/nicole-palette.webp 1467w" sizes="(max-width: 720px) 90vw, 55vw" alt="Moodboard di colori cipria con il logo Nicole Bertolini e la palette" width="1467" height="1650" loading="lazy" decoding="async">
+              <img src="assets/img/works/nicole-palette.webp" srcset="assets/img/works/nicole-palette-1000.webp 1000w, assets/img/works/nicole-palette.webp 1467w" sizes="(max-width: 720px) 100vw, 95vw" alt="Moodboard di colori cipria con il logo Nicole Bertolini e la palette" width="1467" height="1650" loading="lazy" decoding="async">
             </button>
           </figure>
         </div>
       </article>
 
       <!-- ---------- PROGETTO 2 ---------- -->
-      <article class="work work--alt" id="clean-sea" data-bg="#0b1824" data-fg="#e6eef5" data-accent="#77abdb" data-label="Clean Sea Project" data-num=".02 / 2">
+      <article class="work work--alt" id="clean-sea" data-bg="#f3ede3" data-fg="#2a2623" data-accent="#346a81" data-label="Clean Sea Project" data-num=".02 / 2">
         <div class="work__intro">
           <p class="work__index">.02 / 2 <span>Brand Identity</span></p>
           <h3 class="work__name">Clean Sea <em>Project</em></h3>
@@ -203,19 +206,19 @@
         <div class="work__gallery">
           <figure class="work__shot work__shot--wide" data-speed="-0.06" data-cursor="Guarda">
             <button class="work__zoom" type="button" aria-label="Ingrandisci: tazza e packaging">
-              <img src="assets/img/works/cleansea-mug.webp" srcset="assets/img/works/cleansea-mug-1000.webp 1000w, assets/img/works/cleansea-mug.webp 2000w" sizes="(max-width: 720px) 90vw, 55vw" alt="Packaging in cartone e tazza smaltata con il logo Clean Sea Project" width="2000" height="1124" loading="lazy" decoding="async">
+              <img src="assets/img/works/cleansea-mug.webp" srcset="assets/img/works/cleansea-mug-1000.webp 1000w, assets/img/works/cleansea-mug.webp 2000w" sizes="(max-width: 720px) 100vw, 95vw" alt="Packaging in cartone e tazza smaltata con il logo Clean Sea Project" width="2000" height="1124" loading="lazy" decoding="async">
             </button>
           </figure>
           <figure class="work__shot work__shot--wide" data-speed="0.08" data-cursor="Guarda">
             <button class="work__zoom" type="button" aria-label="Ingrandisci: set di applicazioni">
-              <img src="assets/img/works/cleansea-set.webp" srcset="assets/img/works/cleansea-set-1000.webp 1000w, assets/img/works/cleansea-set.webp 2000w" sizes="(max-width: 720px) 90vw, 55vw" alt="Set di applicazioni Clean Sea: bicchieri, borse di tela, brick d'acqua" width="2000" height="1124" loading="lazy" decoding="async">
+              <img src="assets/img/works/cleansea-set.webp" srcset="assets/img/works/cleansea-set-1000.webp 1000w, assets/img/works/cleansea-set.webp 2000w" sizes="(max-width: 720px) 100vw, 95vw" alt="Set di applicazioni Clean Sea: bicchieri, borse di tela, brick d'acqua" width="2000" height="1124" loading="lazy" decoding="async">
             </button>
           </figure>
         </div>
       </article>
 
       <!-- ---------- PROGETTO 3 ---------- -->
-      <article class="work" id="contemporaneity" data-bg="#0d1a19" data-fg="#e8efec" data-accent="#7fb5ad" data-label="Contemporaneity" data-num=".02 / 3">
+      <article class="work" id="contemporaneity" data-bg="#f3ede3" data-fg="#2a2623" data-accent="#2f6f68" data-label="Contemporaneity" data-num=".02 / 3">
         <div class="work__intro">
           <p class="work__index">.02 / 3 <span>Editoria</span></p>
           <h3 class="work__name">Contemporaneity <em>Rivista</em></h3>
@@ -243,7 +246,7 @@
         <div class="work__gallery">
           <figure class="work__shot work__shot--tall" data-speed="-0.1" data-cursor="Guarda">
             <button class="work__zoom" type="button" aria-label="Ingrandisci: pagine interne">
-              <img src="assets/img/works/rivista-pages.webp" srcset="assets/img/works/rivista-pages-1000.webp 1000w, assets/img/works/rivista-pages.webp 1556w" sizes="(max-width: 720px) 90vw, 55vw" alt="Pagine interne e dorso della rivista Contemporaneity" width="1556" height="1650" loading="lazy" decoding="async">
+              <img src="assets/img/works/rivista-pages.webp" srcset="assets/img/works/rivista-pages-1000.webp 1000w, assets/img/works/rivista-pages.webp 1556w" sizes="(max-width: 720px) 100vw, 95vw" alt="Pagine interne e dorso della rivista Contemporaneity" width="1556" height="1650" loading="lazy" decoding="async">
             </button>
           </figure>
           <figure class="work__shot work__shot--tall" data-speed="0.08" data-cursor="Guarda">
@@ -255,7 +258,7 @@
       </article>
 
       <!-- ---------- PROGETTO 4 ---------- -->
-      <article class="work work--alt" id="sustainia" data-bg="#1c1b17" data-fg="#ece8df" data-accent="#b7b29e" data-label="Sustainia" data-num=".02 / 4">
+      <article class="work work--alt" id="sustainia" data-bg="#f3ede3" data-fg="#2a2623" data-accent="#6f6a55" data-label="Sustainia" data-num=".02 / 4">
         <div class="work__intro">
           <p class="work__index">.02 / 4 <span>Web Design · UI/UX</span></p>
           <h3 class="work__name">Sustainia <em>sustainable life</em></h3>
@@ -283,19 +286,19 @@
         <div class="work__gallery">
           <figure class="work__shot work__shot--wide" data-speed="-0.06" data-cursor="Guarda">
             <button class="work__zoom" type="button" aria-label="Ingrandisci: varianti colore del logo">
-              <img src="assets/img/works/sustainia-logos.webp" srcset="assets/img/works/sustainia-logos-1000.webp 1000w, assets/img/works/sustainia-logos.webp 2000w" sizes="(max-width: 720px) 90vw, 55vw" alt="Quattro varianti colore del logo Sustainia: sabbia, salvia, pietra e terra" width="2000" height="1124" loading="lazy" decoding="async">
+              <img src="assets/img/works/sustainia-logos.webp" srcset="assets/img/works/sustainia-logos-1000.webp 1000w, assets/img/works/sustainia-logos.webp 2000w" sizes="(max-width: 720px) 100vw, 95vw" alt="Quattro varianti colore del logo Sustainia: sabbia, salvia, pietra e terra" width="2000" height="1124" loading="lazy" decoding="async">
             </button>
           </figure>
           <figure class="work__shot work__shot--wide" data-speed="0.08" data-cursor="Guarda">
             <button class="work__zoom" type="button" aria-label="Ingrandisci: pagine del sito">
-              <img src="assets/img/works/sustainia-web.webp" srcset="assets/img/works/sustainia-web-1000.webp 1000w, assets/img/works/sustainia-web.webp 2000w" sizes="(max-width: 720px) 90vw, 55vw" alt="Schermate del sito Sustainia: homepage con la casa nel bosco e pagina degli interni" width="2000" height="1124" loading="lazy" decoding="async">
+              <img src="assets/img/works/sustainia-web.webp" srcset="assets/img/works/sustainia-web-1000.webp 1000w, assets/img/works/sustainia-web.webp 2000w" sizes="(max-width: 720px) 100vw, 95vw" alt="Schermate del sito Sustainia: homepage con la casa nel bosco e pagina degli interni" width="2000" height="1124" loading="lazy" decoding="async">
             </button>
           </figure>
         </div>
       </article>
 
       <!-- ---------- PROGETTO 5 ---------- -->
-      <article class="work" id="frabi" data-bg="#15120e" data-fg="#f0ece6" data-accent="#c9954a" data-label="Frabi Bistrot" data-num=".02 / 5">
+      <article class="work" id="frabi" data-bg="#f3ede3" data-fg="#2a2623" data-accent="#a3742d" data-label="Frabi Bistrot" data-num=".02 / 5">
         <div class="work__intro">
           <p class="work__index">.02 / 5 <span>Brand &amp; Web Design</span></p>
           <h3 class="work__name">Frabi <em>Mediterranean lifestyle</em></h3>
@@ -327,12 +330,12 @@
         <div class="work__gallery">
           <figure class="work__shot work__shot--wide" data-speed="-0.08" data-cursor="Guarda">
             <button class="work__zoom" type="button" aria-label="Ingrandisci: varianti colore del logo">
-              <img src="assets/img/works/frabi-palette.webp" srcset="assets/img/works/frabi-palette-1000.webp 1000w, assets/img/works/frabi-palette.webp 1996w" sizes="(max-width: 720px) 90vw, 55vw" alt="Il logo Frabi declinato su terracotta, blu, oliva e crema" width="1996" height="1650" loading="lazy" decoding="async">
+              <img src="assets/img/works/frabi-palette.webp" srcset="assets/img/works/frabi-palette-1000.webp 1000w, assets/img/works/frabi-palette.webp 1996w" sizes="(max-width: 720px) 100vw, 95vw" alt="Il logo Frabi declinato su terracotta, blu, oliva e crema" width="1996" height="1650" loading="lazy" decoding="async">
             </button>
           </figure>
           <figure class="work__shot work__shot--wide" data-speed="0.06" data-cursor="Guarda">
             <button class="work__zoom" type="button" aria-label="Ingrandisci: sito web Frabi">
-              <img src="assets/img/works/frabi-web.webp" srcset="assets/img/works/frabi-web-1000.webp 1000w, assets/img/works/frabi-web.webp 2000w" sizes="(max-width: 720px) 90vw, 55vw" alt="Schermate del sito Frabi con la forchetta di spaghetti e la sezione ingredienti" width="2000" height="1124" loading="lazy" decoding="async">
+              <img src="assets/img/works/frabi-web.webp" srcset="assets/img/works/frabi-web-1000.webp 1000w, assets/img/works/frabi-web.webp 2000w" sizes="(max-width: 720px) 100vw, 95vw" alt="Schermate del sito Frabi con la forchetta di spaghetti e la sezione ingredienti" width="2000" height="1124" loading="lazy" decoding="async">
             </button>
           </figure>
         </div>
@@ -340,7 +343,7 @@
     </section>
 
     <!-- ============ CHI SONO ============ -->
-    <section class="about" id="chi-sono" aria-labelledby="about-title" data-bg="#efebe5" data-fg="#1b1918" data-accent="#8a6a55" data-label="Chi sono" data-num=".03">
+    <section class="about" id="chi-sono" aria-labelledby="about-title" data-bg="#f3ede3" data-fg="#2a2623" data-accent="#8a6a55" data-label="Chi sono" data-num=".03">
       <div class="about__grid">
         <div class="about__visual">
           <!-- FOTO PERSONALE: sostituisci con un ritratto in alta risoluzione -->
@@ -400,7 +403,7 @@
     </section>
 
     <!-- ============ CONTATTI ============ -->
-    <section class="contact" id="contatti" aria-labelledby="contact-title" data-bg="#0f0e0d" data-fg="#efe9e1" data-accent="#e0cfc0" data-label="Contatti" data-num=".04">
+    <section class="contact" id="contatti" aria-labelledby="contact-title" data-bg="#f3ede3" data-fg="#2a2623" data-accent="#a07f68" data-label="Contatti" data-num=".04">
       <p class="eyebrow">.04 — Contatti</p>
       <h2 id="contact-title" class="contact__title">
         <span class="contact__line"><span class="split-chars" aria-hidden="true">Parliamo</span></span>
